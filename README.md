@@ -11,17 +11,40 @@ A substantive beginner manual with genuinely accessible, low-energy productivity
 Copy-paste these commands to get started:
 
 ```bash
-# Clone this repo
-git clone https://github.com/yourusername/adhd-energy-aware-productivity-manual.git
-
-# Navigate into the folder
-cd adhd-energy-aware-productivity-manual
-
 # Open the manual in your browser
 open index.html
 
-# Run the forgiving timer script (bash required)
-chmod +x docs/forgiving-timer.sh
+# Or read the Markdown docs
+cd docs
+for f in *.md; do
+  echo "=== $f ==="
+  pandoc "$f" -s -o "$(basename "$f" .md).html"
+done
+
+# Run the forgiving timer script
+chmod +x ../docs/forgiving-timer.sh
+./docs/forgiving-timer.sh 30
+```
+
+---
+
+## Quick Start
+
+Open `index.html` in any modern browser to read the static HTML site, or read the Markdown docs directly in your favorite Markdown viewer.
+
+```bash
+# Open the manual in your browser
+open index.html
+
+# Or read the Markdown docs
+cd docs
+for f in *.md; do
+  echo "=== $f ==="
+  pandoc "$f" -s -o "$(basename "$f" .md).html"
+done
+
+# Run the forgiving timer script
+chmod +x ../docs/forgiving-timer.sh
 ./docs/forgiving-timer.sh 30
 ```
 
@@ -45,7 +68,7 @@ No installation needed. This is a static HTML site and Markdown documentation se
 ## Development
 
 ```bash
-# View docs as HTML (requires pandoc)
+# View the manual as a single HTML file (requires pandoc)
 pandoc docs/*.md -s -o manual.html
 
 # Lint Markdown (if markdownlint is installed)
